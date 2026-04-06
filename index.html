@@ -1,0 +1,794 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>FunnelFox — Ad Variations</title>
+<style>
+*{box-sizing:border-box;margin:0;padding:0;}
+html,body{height:100%;overflow:hidden;font-family:-apple-system,BlinkMacSystemFont,'SF Pro Text',sans-serif;background:#111110;color:#e8e5de;font-size:13px;}
+.app{display:grid;grid-template-columns:220px 1fr 308px;height:100vh;}
+
+/* LEFT */
+.left{background:#1a1917;border-right:1px solid rgba(255,255,255,0.06);display:flex;flex-direction:column;overflow:hidden;}
+.ltabs{display:flex;border-bottom:1px solid rgba(255,255,255,0.06);padding:0 8px;flex-shrink:0;}
+.ltab{padding:10px 12px;font-size:13px;color:#888780;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.ltab.on{color:#e8e5de;border-bottom-color:#e8e5de;}
+.slist{flex:1;overflow-y:auto;padding:6px 0;}
+.grphdr{padding:8px 12px 3px;font-size:11px;color:#666;font-weight:500;text-transform:uppercase;letter-spacing:.04em;margin-top:4px;}
+.sit{display:flex;align-items:center;gap:9px;padding:5px 9px;cursor:pointer;border-radius:6px;margin:1px 5px;}
+.sit:hover{background:rgba(255,255,255,0.04);}
+.sit.on{background:rgba(255,255,255,0.09);}
+.sthumb{width:30px;height:48px;background:#252422;border-radius:4px;border:1px solid rgba(255,255,255,0.07);flex-shrink:0;display:flex;flex-direction:column;justify-content:center;padding:4px;gap:2px;}
+.tl{height:2px;background:rgba(255,255,255,0.14);border-radius:1px;}
+.tl.w8{width:80%;}.tl.w6{width:60%;}.tl.w5{width:50%;}
+.tl.timg{height:14px;background:rgba(255,255,255,0.08);border-radius:2px;width:100%;}
+.tl.tb2{height:5px;background:rgba(42,107,74,0.5);border-radius:2px;margin-top:3px;width:90%;}
+.tl.opt{height:3px;background:rgba(255,255,255,0.1);border-radius:1px;width:100%;margin-bottom:1px;}
+.sinfo{flex:1;min-width:0;}
+.sn{font-size:10px;color:#444;}
+.sl{font-size:11.5px;color:#c4c1b8;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.nbadge{font-size:9px;background:#1a3a2a;color:#4ade80;padding:1px 5px;border-radius:3px;margin-left:4px;}
+
+/* CENTER */
+.center{background:#161614;display:flex;flex-direction:column;align-items:center;justify-content:flex-start;padding-top:20px;overflow:hidden;}
+.hint-bar{background:#1c2a1a;border:1px solid #2d4a1a;border-radius:8px;padding:5px 12px;font-size:11px;color:#86efac;margin-bottom:14px;display:flex;align-items:center;gap:6px;max-width:340px;}
+.phone{width:272px;height:526px;background:#111;border-radius:41px;padding:10px;box-shadow:0 0 0 1px rgba(255,255,255,0.09),0 20px 50px rgba(0,0,0,0.7);position:relative;flex-shrink:0;}
+.pnotch{width:68px;height:17px;background:#111;border-radius:0 0 11px 11px;position:absolute;top:10px;left:50%;transform:translateX(-50%);z-index:10;}
+.pscreen{width:100%;height:100%;background:#fafafa;border-radius:31px;overflow:hidden;display:flex;flex-direction:column;}
+.pinner{flex:1;display:flex;flex-direction:column;overflow:hidden;}
+.p-hero{width:100%;height:168px;flex-shrink:0;display:flex;align-items:center;justify-content:center;font-size:52px;cursor:pointer;border:3px solid transparent;transition:all .12s;border-radius:28px 28px 0 0;}
+.p-hero:hover{border-color:rgba(99,102,241,.3);}
+.p-hero.psel{border-color:#818cf8;}
+.p-body{padding:12px 14px 10px;flex:1;display:flex;flex-direction:column;}
+.p-utm{display:flex;align-items:center;justify-content:center;gap:4px;padding-bottom:4px;}
+.p-utm-dot{width:5px;height:5px;border-radius:50%;}
+.p-utm-txt{font-size:9px;font-weight:500;}
+.p-hl{font-size:16px;font-weight:700;color:#111;text-align:center;line-height:1.25;cursor:pointer;border-radius:6px;padding:2px 4px;border:2px solid transparent;transition:border-color .1s;margin-bottom:6px;}
+.p-hl:hover{border-color:rgba(99,102,241,.3);}
+.p-hl.psel{border-color:#818cf8;}
+.p-sub{font-size:11px;color:#aaa;text-align:center;margin-bottom:10px;}
+.av-chip{display:inline-flex;align-items:center;gap:3px;font-size:9px;font-weight:500;padding:1px 7px;border-radius:3px;margin-bottom:5px;align-self:center;}
+.p-cta{padding:12px;border:none;border-radius:12px;font-size:13px;font-weight:600;cursor:pointer;text-align:center;margin-top:auto;border:2px solid transparent;transition:border-color .1s;background:#111;color:white;}
+.p-cta.psel{border-color:#818cf8;}
+.p-opts-q{font-size:14px;font-weight:700;color:#111;text-align:center;padding:14px 12px 10px;line-height:1.3;}
+.p-opts-list{padding:0 10px;flex:1;overflow:hidden;}
+.p-opts-wrap{border-radius:8px;border:2px solid transparent;padding:2px;cursor:pointer;transition:border-color .1s;}
+.p-opts-wrap:hover{border-color:rgba(99,102,241,.3);}
+.p-opts-wrap.psel{border-color:#818cf8;}
+.p-opt-item{display:flex;align-items:center;gap:9px;padding:8px 10px;background:#f2f1ee;border-radius:9px;margin-bottom:5px;font-size:12px;color:#222;}
+
+/* RIGHT */
+.right{background:#1a1917;border-left:1px solid rgba(255,255,255,0.06);overflow-y:auto;display:flex;flex-direction:column;}
+.right::-webkit-scrollbar{width:3px;}.right::-webkit-scrollbar-thumb{background:#333;}
+.rtabs{display:flex;border-bottom:1px solid rgba(255,255,255,0.06);padding:0 14px;position:sticky;top:0;background:#1a1917;z-index:10;flex-shrink:0;}
+.rtab{padding:10px 8px;font-size:13px;color:#888780;cursor:pointer;border-bottom:2px solid transparent;margin-bottom:-1px;}
+.rtab.on{color:#e8e5de;border-bottom-color:#e8e5de;}
+.rbody{padding:14px;flex:1;}
+.frow{display:flex;align-items:center;justify-content:space-between;padding:8px 0;border-bottom:1px solid rgba(255,255,255,0.04);gap:8px;}
+.flbl{color:#888780;font-size:12px;flex-shrink:0;}
+.fval{background:#252422;border:1px solid rgba(255,255,255,0.09);border-radius:6px;padding:5px 9px;font-size:12px;color:#c8c5bc;display:flex;align-items:center;gap:5px;cursor:pointer;min-width:100px;justify-content:space-between;}
+.fval:hover{border-color:rgba(255,255,255,0.18);}
+.vis-row{display:flex;background:#252422;border-radius:6px;border:1px solid rgba(255,255,255,0.09);overflow:hidden;}
+.vo{padding:5px 9px;font-size:11px;color:#555;cursor:pointer;}
+.vo.on{background:#2d2c2a;color:#e8e5de;}
+.tyo-row{display:flex;background:#252422;border-radius:6px;border:1px solid rgba(255,255,255,0.09);overflow:hidden;}
+.tyo{padding:5px 10px;font-size:11px;color:#555;cursor:pointer;}
+.tyo.on{background:#2d2c2a;color:#e8e5de;}
+.shdr{font-size:12px;font-weight:600;color:#e8e5de;margin:14px 0 8px;}
+
+/* AD VARIATIONS */
+.av-toggle-row{display:flex;align-items:center;justify-content:space-between;padding:10px 0;border-bottom:1px solid rgba(255,255,255,0.04);}
+.av-toggle-lbl{font-size:12px;color:#888780;display:flex;align-items:center;gap:6px;}
+.av-badge{font-size:9px;background:#1a3a2a;color:#4ade80;padding:1px 5px;border-radius:3px;font-weight:500;}
+.tgl{width:32px;height:18px;border-radius:9px;position:relative;cursor:pointer;flex-shrink:0;transition:background .15s;}
+.tgl.off{background:#333;}
+.tgl.on2{background:#2d6a4f;}
+.tgl-k{width:14px;height:14px;background:white;border-radius:50%;position:absolute;top:2px;transition:left .15s;}
+.tgl.off .tgl-k{left:2px;}
+.tgl.on2 .tgl-k{left:16px;}
+.av-body{margin-top:10px;}
+
+/* param rows — stacked to avoid overflow */
+.av-param-block{display:flex;flex-direction:column;gap:6px;margin-bottom:10px;}
+.av-param-line{display:flex;align-items:center;gap:6px;}
+.av-param-lbl{font-size:11px;color:#666;width:40px;flex-shrink:0;}
+
+/* dropdown */
+.dd-wrap{position:relative;flex:1;}
+.dd-btn{background:#252422;border:1px solid rgba(255,255,255,0.12);border-radius:5px;color:#c8c5bc;font-size:11px;padding:4px 8px;cursor:pointer;display:flex;align-items:center;justify-content:space-between;gap:4px;width:100%;}
+.dd-btn:hover{border-color:rgba(255,255,255,0.22);}
+.dd-btn.dd-open{border-color:#4a9eff;}
+.dd-menu{position:absolute;top:calc(100% + 3px);left:0;width:100%;background:#2a2926;border:1px solid rgba(255,255,255,0.12);border-radius:6px;z-index:50;box-shadow:0 8px 24px rgba(0,0,0,0.6);overflow:hidden;}
+.dd-opt{padding:7px 11px;font-size:12px;color:#c8c5bc;cursor:pointer;}
+.dd-opt:hover{background:rgba(255,255,255,0.06);}
+.dd-opt.dd-sel{color:#4ade80;}
+
+/* variant row */
+.av-row{background:#222120;border-radius:8px;margin-bottom:6px;border:1px solid rgba(255,255,255,0.06);transition:border-color .12s;}
+.av-row-hdr{display:flex;align-items:center;justify-content:space-between;padding:7px 10px;cursor:pointer;user-select:none;border-radius:8px;}
+.av-row-hdr:hover{background:rgba(255,255,255,0.02);}
+.av-row-left{display:flex;align-items:center;gap:7px;min-width:0;flex:1;}
+.av-dot{width:7px;height:7px;border-radius:50%;flex-shrink:0;}
+.av-row-name-inp{background:transparent;border:none;color:#e8e5de;font-size:12px;font-weight:500;outline:none;min-width:60px;max-width:100px;font-family:inherit;}
+.av-row-name-inp:focus{border-bottom:1px solid rgba(255,255,255,0.18);}
+.av-row-right{display:flex;align-items:center;gap:6px;flex-shrink:0;}
+.av-utmval{font-size:10px;color:#555;font-family:monospace;max-width:80px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;}
+.av-chev{font-size:10px;color:#444;transition:transform .15s;flex-shrink:0;}
+.av-chev.open{transform:rotate(180deg);}
+.av-del{width:18px;height:18px;border-radius:4px;display:flex;align-items:center;justify-content:center;color:#555;font-size:12px;cursor:pointer;flex-shrink:0;}
+.av-del:hover{background:rgba(231,76,60,0.15);color:#e74c3c;}
+.av-row-body{padding:0 10px 10px;}
+.av-input-lbl{font-size:10px;color:#666;margin:8px 0 4px;text-transform:uppercase;letter-spacing:.04em;}
+.av-ti{background:#1a1917;border:1px solid rgba(255,255,255,0.09);border-radius:5px;width:100%;padding:6px 9px;font-size:11.5px;color:#e8e5de;outline:none;font-family:inherit;}
+.av-ti:focus{border-color:rgba(255,255,255,0.25);}
+.av-ti.ta{resize:none;}
+.av-prev-btn{display:inline-flex;align-items:center;gap:4px;padding:4px 10px;border-radius:5px;font-size:10px;font-weight:500;cursor:pointer;margin-top:8px;border:1px solid;transition:all .1s;}
+.av-custom-input{background:#1a1917;border:1px solid rgba(255,255,255,0.12);border-radius:5px;color:#c8c5bc;font-size:11px;padding:4px 8px;width:100%;outline:none;font-family:monospace;margin-top:4px;}
+.av-custom-input:focus{border-color:rgba(255,255,255,0.25);}
+.av-reset-btn{display:flex;align-items:center;gap:4px;color:#888780;font-size:11px;cursor:pointer;padding:6px 0;margin-top:2px;}
+.av-reset-btn:hover{color:#e74c3c;}
+.av-opts-row{display:flex;gap:5px;margin-bottom:4px;}
+.av-opts-emoji{background:#1a1917;border:1px solid rgba(255,255,255,0.09);border-radius:5px;width:32px;padding:5px 4px;font-size:13px;text-align:center;outline:none;flex-shrink:0;}
+.av-opts-label{background:#1a1917;border:1px solid rgba(255,255,255,0.09);border-radius:5px;flex:1;padding:5px 8px;font-size:11px;color:#e8e5de;outline:none;font-family:inherit;}
+.av-opts-label:focus,.av-opts-emoji:focus{border-color:rgba(255,255,255,0.25);}
+.av-opts-label.invalid{border-color:#e74c3c55;}
+.av-add-btn{display:flex;align-items:center;gap:5px;color:#4a9eff;font-size:12px;cursor:pointer;padding:6px 0;margin-top:2px;}
+.av-divider{height:1px;background:rgba(255,255,255,0.05);margin:10px 0;}
+
+/* validation summary */
+.av-val-warn{background:#2a1515;border:1px solid #7f1d1d;border-radius:6px;padding:8px 10px;font-size:11px;color:#fca5a5;margin-bottom:8px;line-height:1.5;}
+.av-val-ok{background:#1a3a2a;border:1px solid #2d6b4a;border-radius:6px;padding:7px 10px;font-size:11px;color:#86efac;margin-bottom:8px;}
+
+/* CSV + sync */
+.av-actions{display:flex;gap:6px;margin-top:2px;}
+.av-act-btn{flex:1;background:#252422;border:1px solid rgba(255,255,255,0.09);border-radius:6px;padding:7px;font-size:11px;color:#888780;cursor:pointer;text-align:center;display:flex;align-items:center;justify-content:center;gap:4px;transition:all .12s;}
+.av-act-btn:hover{border-color:rgba(255,255,255,0.2);color:#c8c5bc;}
+
+/* sync dropdown */
+.av-sync-lbl{font-size:11px;color:#666;margin:10px 0 5px;}
+
+/* hint */
+.av-hint{background:#1c2535;border:1px solid #2d4a6b;border-radius:6px;padding:8px 10px;font-size:11px;color:#93c5fd;line-height:1.5;margin-top:8px;}
+
+/* MODALS */
+.modal-bg{position:fixed;inset:0;background:rgba(0,0,0,0.65);z-index:100;display:flex;align-items:center;justify-content:center;}
+.modal{background:#252422;border:1px solid rgba(255,255,255,0.12);border-radius:12px;padding:20px;width:340px;box-shadow:0 24px 60px rgba(0,0,0,0.7);}
+.modal-title{font-size:14px;font-weight:600;color:#e8e5de;margin-bottom:6px;}
+.modal-body{font-size:12px;color:#888780;line-height:1.6;margin-bottom:14px;}
+.modal-body b{color:#c8c5bc;}
+.modal-body code{background:#1a1917;padding:1px 5px;border-radius:3px;color:#93c5fd;font-size:11px;}
+.modal-actions{display:flex;gap:8px;justify-content:flex-end;}
+.mbtn{padding:7px 14px;border-radius:7px;font-size:12px;cursor:pointer;border:1px solid rgba(255,255,255,0.1);}
+.mbtn.cancel{background:#1a1917;color:#888780;}
+.mbtn.cancel:hover{color:#c8c5bc;}
+.mbtn.confirm{background:#2d6a4f;color:white;border-color:#2d6a4f;}
+.mbtn.confirm:hover{background:#317856;}
+.mbtn.dl{background:#1a2535;color:#4a9eff;border-color:#2d4a6b;}
+.mbtn.danger{background:#7f1d1d;color:#fca5a5;border-color:#991b1b;}
+.mbtn.danger:hover{background:#991b1b;}
+
+/* CSV */
+.csv-pre{background:#1a1917;border-radius:6px;padding:10px;font-size:10px;color:#93c5fd;font-family:monospace;white-space:pre;max-height:110px;overflow-y:auto;margin-bottom:12px;line-height:1.6;}
+.dropzone{border:2px dashed rgba(255,255,255,0.12);border-radius:8px;padding:16px;text-align:center;cursor:pointer;transition:all .15s;margin-bottom:10px;}
+.dropzone:hover,.dropzone.drag-over{border-color:#4a9eff;background:rgba(74,158,255,0.05);}
+.dropzone-icon{font-size:22px;margin-bottom:6px;}
+.dropzone-lbl{font-size:12px;color:#666;}
+.dropzone-lbl span{color:#4a9eff;cursor:pointer;}
+.csv-or{text-align:center;font-size:11px;color:#444;margin-bottom:8px;}
+.csv-ta{background:#1a1917;border:1px solid rgba(255,255,255,0.09);border-radius:6px;width:100%;padding:8px 10px;font-size:11px;color:#e8e5de;outline:none;font-family:monospace;resize:none;margin-bottom:4px;}
+.csv-ta:focus{border-color:rgba(255,255,255,0.25);}
+
+/* toast */
+.toast{position:fixed;bottom:24px;left:50%;transform:translateX(-50%);background:#2d6a4f;color:white;padding:8px 18px;border-radius:8px;font-size:12px;font-weight:500;z-index:200;pointer-events:none;opacity:0;transition:opacity .25s;}
+.toast.show{opacity:1;}
+
+.empty-r{display:flex;flex-direction:column;align-items:center;justify-content:center;height:160px;color:#3a3936;font-size:12px;text-align:center;gap:8px;}
+</style>
+</head>
+<body>
+<div class="app">
+
+<!-- LEFT -->
+<div class="left">
+  <div class="ltabs"><div class="ltab on">Screens</div><div class="ltab">Elements</div></div>
+  <div class="slist">
+    <div class="grphdr">▾ Intro</div>
+    <div class="sit on" id="sit-intro" onclick="pickScreen('intro')">
+      <div class="sthumb"><div class="tl timg"></div><div class="tl w8" style="margin-top:3px;"></div><div class="tl w6"></div><div class="tl tb2"></div></div>
+      <div class="sinfo"><div class="sn">0.</div><div class="sl">welcome-intro</div></div>
+    </div>
+    <div class="grphdr" style="margin-top:8px;">▾ Quiz</div>
+    <div class="sit" id="sit-qgoal" onclick="pickScreen('qgoal')">
+      <div class="sthumb"><div class="tl w8"></div><div class="tl w5"></div><div class="tl opt"></div><div class="tl opt"></div><div class="tl opt"></div></div>
+      <div class="sinfo"><div class="sn">1.</div><div class="sl">q-goal <span class="nbadge">Options</span></div></div>
+    </div>
+  </div>
+</div>
+
+<!-- CENTER -->
+<div class="center">
+  <div class="hint-bar">💡 Click any element on screen → inspect & enable Ad Variations in the right panel</div>
+  <div class="phone">
+    <div class="pnotch"></div>
+    <div class="pscreen">
+      <div class="pinner" id="phoneInner"></div>
+    </div>
+  </div>
+</div>
+
+<!-- RIGHT -->
+<div class="right">
+  <div class="rtabs">
+    <div class="rtab on">Element</div>
+    <div class="rtab">Styles</div>
+  </div>
+  <div class="rbody" id="rpanel">
+    <div class="empty-r"><div style="font-size:20px;opacity:.3;">👆</div><div>Click any element in the phone to inspect</div></div>
+  </div>
+</div>
+</div>
+<div id="modalCont"></div>
+<div class="toast" id="toast"></div>
+
+<script>
+/* ─── COLOR PALETTE ─── */
+const PALETTE = [
+  {hex:'#2d6a4f',light:'#1a3a2a',text:'#4ade80',dotCls:'',borderCls:'av-border-green'},
+  {hex:'#4a9eff',light:'#1a2535',text:'#4a9eff',dotCls:'',borderCls:'av-border-blue'},
+  {hex:'#a78bfa',light:'#2a1f3d',text:'#a78bfa',dotCls:'',borderCls:'av-border-purple'},
+  {hex:'#f59e0b',light:'#2a1e0a',text:'#f59e0b',dotCls:'',borderCls:'av-border-amber'},
+  {hex:'#f472b6',light:'#2a1020',text:'#f472b6',dotCls:'',borderCls:'av-border-pink'},
+];
+function getColor(idx){ return PALETTE[idx % PALETTE.length]; }
+
+/* ─── STATE ─── */
+let ST = {
+  screen: 'intro',
+  el: null,
+  preview: 'default',
+  avEnabled: {},
+  openRow: {},
+  openDD: null,   // which dropdown is open
+  avData: {
+    headline:{
+      param:'utm_term', match:'is',
+      variants:[
+        {key:'default', name:'Default',      utmVal:null,           content:{text:'Get your personalized fitness plan'}},
+        {key:'v1',      name:'wall_pilates',  utmVal:'wall_pilates', content:{text:'Your wall pilates plan, made for you'}},
+        {key:'v2',      name:'walking_yoga',  utmVal:'walking_yoga', content:{text:'Walking yoga — your perfect daily practice'}},
+      ]
+    },
+    cta:{
+      param:'utm_term', match:'is',
+      variants:[
+        {key:'default', name:'Default',      utmVal:null,           content:{text:'Get my fitness plan'}},
+        {key:'v1',      name:'wall_pilates',  utmVal:'wall_pilates', content:{text:'Start my wall pilates journey'}},
+        {key:'v2',      name:'walking_yoga',  utmVal:'walking_yoga', content:{text:'Begin my walking yoga plan'}},
+      ]
+    },
+    image:{
+      param:'utm_term', match:'is',
+      variants:[
+        {key:'default', name:'Default',      utmVal:null,           content:{emoji:'🏋️‍♀️',bg:'linear-gradient(135deg,#e0d8cf,#c8bfb5)'}},
+        {key:'v1',      name:'wall_pilates',  utmVal:'wall_pilates', content:{emoji:'🧘‍♀️',bg:'linear-gradient(135deg,#d4e8f0,#b8d4e0)'}},
+        {key:'v2',      name:'walking_yoga',  utmVal:'walking_yoga', content:{emoji:'🚶‍♀️',bg:'linear-gradient(135deg,#e8d4f0,#d4b8e8)'}},
+      ]
+    },
+    options:{
+      param:'utm_term', match:'is',
+      variants:[
+        {key:'default', name:'Default',      utmVal:null,           content:{opts:[{e:'🏃',l:'Lose weight'},{e:'💪',l:'Build muscle'},{e:'🧘',l:'Improve flexibility'},{e:'⚡',l:'Boost energy'}]}},
+        {key:'v1',      name:'wall_pilates',  utmVal:'wall_pilates', content:{opts:[{e:'🧱',l:'Tone my body'},{e:'🏋️',l:'Build core strength'},{e:'🦴',l:'Improve posture'},{e:'🤸',l:'Increase flexibility'}]}},
+        {key:'v2',      name:'walking_yoga',  utmVal:'walking_yoga', content:{opts:[{e:'😌',l:'Reduce stress'},{e:'🚶',l:'Build daily habit'},{e:'🧠',l:'Improve mindfulness'},{e:'💚',l:'Gentle movement'}]}},
+      ]
+    }
+  }
+};
+
+/* ─── HELPERS ─── */
+function d(el){ return ST.avData[el]; }
+function varAt(el, key){ return d(el).variants.find(v=>v.key===key); }
+function colorOf(el, key){
+  const idx = d(el).variants.findIndex(v=>v.key===key);
+  return getColor(idx);
+}
+function getPreviewContent(el){
+  if(!ST.avEnabled[el]) return null;
+  const v = varAt(el, ST.preview) || d(el).variants[0];
+  return v.content;
+}
+function isEmpty(el, key){
+  const v = varAt(el, key); if(!v) return false;
+  if(el==='options') return (v.content.opts||[]).some(o=>!o.l.trim());
+  return !v.content.text || !v.content.text.trim();
+}
+function hasEmptyVariants(el){
+  return d(el).variants.some(v=>isEmpty(el,v.key));
+}
+
+/* ─── PHONE ─── */
+function renderPhone(){
+  const ph = document.getElementById('phoneInner');
+  if(ST.screen==='intro'){
+    // hero
+    const imgC = getPreviewContent('image');
+    const bg = imgC ? imgC.bg : 'linear-gradient(135deg,#e0d8cf,#c8bfb5)';
+    const em = imgC ? imgC.emoji : '🏋️‍♀️';
+    // headline
+    const hlC = getPreviewContent('headline');
+    const hl = hlC ? hlC.text : 'Get your personalized fitness plan';
+    // cta
+    const ctaC = getPreviewContent('cta');
+    const cta = ctaC ? ctaC.text : 'Get my fitness plan';
+
+    const anyAVEnabled = ST.avEnabled['headline']||ST.avEnabled['cta']||ST.avEnabled['image'];
+    const anyActive = anyAVEnabled && ST.preview!=='default';
+    let utmHtml='';
+    if(anyActive){
+      const c = colorOf('headline', ST.preview)||getColor(1);
+      const utmV = varAt('headline', ST.preview);
+      const val = utmV&&utmV.utmVal ? utmV.utmVal : ST.preview;
+      utmHtml = `<div class="p-utm"><div class="p-utm-dot" style="background:${c.hex}"></div><span class="p-utm-txt" style="color:${c.text}">utm_term = ${val}</span></div>`;
+    }
+    // chip shows whenever AV is enabled on any element (even on default preview)
+    let avChip='';
+    if(anyAVEnabled){
+      const c = anyActive ? colorOf('headline',ST.preview) : getColor(0);
+      const label = anyActive ? 'Ad variation active' : 'Ad variations enabled';
+      avChip = `<div class="av-chip" style="background:${c.light};color:${c.text};font-size:8px;">${label}</div>`;
+    }
+
+    ph.innerHTML = `
+      <div class="p-hero ${ST.el==='image'?'psel':''}" style="background:${bg};" onclick="selectEl('image')">${em}</div>
+      <div class="p-body">
+        ${utmHtml}${avChip}
+        <div class="p-hl ${ST.el==='headline'?'psel':''}" onclick="selectEl('headline')">${hl}</div>
+        <div class="p-sub">Tailored to your goals, schedule, and fitness level</div>
+        <button class="p-cta ${ST.el==='cta'?'psel':''}" onclick="selectEl('cta')">${cta}</button>
+      </div>`;
+  } else {
+    const opC = getPreviewContent('options');
+    const opts = opC ? opC.opts : [{e:'🏃',l:'Lose weight'},{e:'💪',l:'Build muscle'},{e:'🧘',l:'Improve flexibility'},{e:'⚡',l:'Boost energy'}];
+    const optsEnabled = !!ST.avEnabled['options'];
+    const anyActive = optsEnabled && ST.preview!=='default';
+    const c = colorOf('options', ST.preview)||getColor(1);
+    let utmHtml='', chip='';
+    if(anyActive){
+      const utmV = varAt('options', ST.preview);
+      const val = utmV&&utmV.utmVal ? utmV.utmVal : ST.preview;
+      utmHtml=`<div class="p-utm" style="justify-content:center;padding:0 0 4px;"><div class="p-utm-dot" style="background:${c.hex}"></div><span class="p-utm-txt" style="color:${c.text}">utm_term = ${val}</span></div>`;
+    }
+    if(optsEnabled){
+      const cc = anyActive ? c : getColor(0);
+      const label = anyActive ? 'Ad variation active' : 'Ad variations enabled';
+      chip=`<div style="text-align:center;margin-bottom:4px;"><span class="av-chip" style="background:${cc.light};color:${cc.text};font-size:8px;">${label}</span></div>`;
+    }
+    ph.innerHTML = `
+      <div class="p-opts-q">${utmHtml}What is your main fitness goal?</div>
+      <div class="p-opts-list">
+        <div class="p-opts-wrap ${ST.el==='options'?'psel':''}" onclick="selectEl('options')">
+          ${chip}
+          ${opts.map(o=>`<div class="p-opt-item"><span>${o.e}</span><span>${o.l}</span></div>`).join('')}
+        </div>
+      </div>`;
+  }
+}
+
+/* ─── NAV ─── */
+function pickScreen(id){
+  ST.screen=id; ST.el=null; ST.preview='default';
+  document.querySelectorAll('.sit').forEach(s=>s.classList.remove('on'));
+  document.getElementById('sit-'+id).classList.add('on');
+  renderPhone(); renderRight();
+}
+function selectEl(id){
+  ST.el = (ST.el===id) ? null : id;
+  renderPhone(); renderRight();
+}
+
+/* ─── TOGGLE AV ─── */
+function toggleAV(el){
+  ST.avEnabled[el]=!ST.avEnabled[el];
+  if(!ST.avEnabled[el]) ST.preview='default';
+  renderPhone(); renderRight();
+}
+
+/* ─── ROW OPEN ─── */
+function toggleRow(el,key){
+  ST.openRow[el] = (ST.openRow[el]===key) ? null : key;
+  renderRight();
+}
+
+/* ─── DROPDOWN ─── */
+function openDD(id,ev){
+  ev.stopPropagation();
+  ST.openDD = (ST.openDD===id) ? null : id;
+  renderRight();
+}
+function setParam(el,val){ d(el).param=val; ST.openDD=null; renderRight(); }
+function setMatch(el,val){ d(el).match=val; ST.openDD=null; renderRight(); }
+
+/* ─── PREVIEW ─── */
+function previewVariant(key){ ST.preview=key; renderPhone(); renderRight(); }
+
+/* ─── RENAME / EDIT ─── */
+function renameVariant(el,key,val){ const v=varAt(el,key); if(v)v.name=val; }
+function updateUtmVal(el,key,val){ const v=varAt(el,key); if(v)v.utmVal=val; }
+function updateText(el,key,val){ const v=varAt(el,key); if(v){v.content.text=val; renderPhone();} }
+function updateOptField(el,key,idx,field,val){
+  const v=varAt(el,key);
+  if(v&&v.content.opts&&v.content.opts[idx]){v.content.opts[idx][field]=val; renderPhone();}
+}
+
+/* ─── ADD / DELETE VARIANT ─── */
+function addVariant(el){
+  const data=d(el);
+  const existKeys=data.variants.map(v=>v.key);
+  let newKey='v1';
+  for(let i=1;i<=20;i++){if(!existKeys.includes('v'+i)){newKey='v'+i;break;}}
+  const def={key:newKey,name:'New variant',utmVal:'',content:{}};
+  if(el==='options') def.content={opts:[{e:'',l:''},{e:'',l:''},{e:'',l:''},{e:'',l:''}]};
+  else if(el==='image') def.content={emoji:'',bg:'linear-gradient(135deg,#e0dcd5,#c8c4be)'};
+  else def.content={text:''};
+  data.variants.push(def);
+  ST.openRow[el]=newKey;
+  renderRight(); showToast('Variant added');
+}
+
+function confirmDeleteVariant(el,key){
+  const v=varAt(el,key);
+  document.getElementById('modalCont').innerHTML=`
+    <div class="modal-bg" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-title">Delete variant "${v.name}"?</div>
+        <div class="modal-body">This will permanently remove the variant and its content. Users matching <code>${v.utmVal||'(default)'}</code> will fall back to the default.</div>
+        <div class="modal-actions">
+          <div class="mbtn cancel" onclick="closeModal()">Cancel</div>
+          <div class="mbtn danger" onclick="deleteVariant('${el}','${key}')">Delete</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function deleteVariant(el,key){
+  const data=d(el);
+  data.variants=data.variants.filter(v=>v.key!==key);
+  if(ST.preview===key) ST.preview='default';
+  if(ST.openRow[el]===key) delete ST.openRow[el];
+  closeModal(); renderPhone(); renderRight(); showToast('Variant deleted');
+}
+
+/* ─── CSV ─── */
+function buildCsv(el){
+  const data=d(el);
+  let headers='name,utm_value';
+  if(el==='options') headers+=',opt1,opt2,opt3,opt4';
+  else if(el==='image') headers+=',emoji,background';
+  else headers+=',content';
+  const rows=[headers];
+  data.variants.forEach(v=>{
+    let row=`${v.name},${v.utmVal||'(default)'}`;
+    if(el==='options') row+=','+(v.content.opts||[]).map(o=>o.l).join(',');
+    else if(el==='image') row+=`,${v.content.emoji||''},${v.content.bg||''}`;
+    else row+=`,${(v.content.text||'').replace(/,/g,';')}`;
+    rows.push(row);
+  });
+  return rows.join('\n');
+}
+
+function showCsvExport(el){
+  const csv=buildCsv(el);
+  document.getElementById('modalCont').innerHTML=`
+    <div class="modal-bg" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-title">Export CSV</div>
+        <div class="modal-body">Copy the CSV below or download it. Re-import to bulk-update variations.</div>
+        <div class="csv-pre">${csv}</div>
+        <div class="modal-actions">
+          <div class="mbtn cancel" onclick="closeModal()">Close</div>
+          <div class="mbtn dl" onclick="downloadCsv(\`${csv.replace(/`/g,"'")}\`, '${el}_variations.csv');closeModal()">⬇ Download .csv</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function showCsvImport(el){
+  document.getElementById('modalCont').innerHTML=`
+    <div class="modal-bg" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-title">Import CSV</div>
+        <div class="modal-body">
+          Expected columns: <code>name, utm_value, content</code><br>
+          Use <code>(default)</code> for the fallback row.
+        </div>
+        <div class="dropzone" id="dropzone" onclick="document.getElementById('csvFile').click()" ondragover="dzDrag(event)" ondragleave="dzLeave(event)" ondrop="dzDrop(event,'${el}')">
+          <div class="dropzone-icon">📄</div>
+          <div class="dropzone-lbl">Drop a .csv file here or <span>browse</span></div>
+          <input type="file" id="csvFile" accept=".csv" style="display:none;" onchange="dzFile(event,'${el}')">
+        </div>
+        <div class="csv-or">— or paste CSV directly —</div>
+        <textarea class="csv-ta" id="csvInput" rows="5" placeholder="name,utm_value,content&#10;Default,(default),Get your plan&#10;wall_pilates,wall_pilates,Your wall pilates plan"></textarea>
+        <div class="modal-actions">
+          <div class="mbtn cancel" onclick="closeModal()">Cancel</div>
+          <div class="mbtn confirm" onclick="importCsv('${el}')">Import</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function dzDrag(e){ e.preventDefault(); document.getElementById('dropzone').classList.add('drag-over'); }
+function dzLeave(e){ document.getElementById('dropzone').classList.remove('drag-over'); }
+function dzDrop(e,el){
+  e.preventDefault(); dzLeave(e);
+  const f=e.dataTransfer.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{ document.getElementById('csvInput').value=ev.target.result; };
+  r.readAsText(f);
+}
+function dzFile(e,el){
+  const f=e.target.files[0]; if(!f) return;
+  const r=new FileReader();
+  r.onload=ev=>{ document.getElementById('csvInput').value=ev.target.result; };
+  r.readAsText(f);
+}
+
+function importCsv(el){
+  const raw=document.getElementById('csvInput').value.trim();
+  if(!raw){closeModal();return;}
+  const lines=raw.split('\n').filter(l=>l.trim());
+  if(lines.length<2){showToast('CSV needs at least a header and one data row'); return;}
+  const data=d(el);
+  const newVars=[];
+  const existKeys=data.variants.map(v=>v.key);
+  for(let i=1;i<lines.length;i++){
+    const cols=lines[i].split(',').map(c=>c.trim());
+    const name=cols[0]||('Variant '+i);
+    const utm=cols[1]==='(default)'?null:(cols[1]||'');
+    const existing=data.variants.find(v=>(utm===null?!v.utmVal:v.utmVal===utm));
+    const key=existing?existing.key:('v'+(Date.now()+i));
+    let content={};
+    if(el==='options') content={opts:cols.slice(2).map(l=>({e:'',l}))};
+    else content={text:cols[2]||''};
+    newVars.push({key,name,utmVal:utm,content});
+  }
+  data.variants=newVars;
+  closeModal(); renderPhone(); renderRight();
+  showToast('Imported '+newVars.length+' variants');
+}
+
+function downloadCsv(content,filename){
+  const a=document.createElement('a');
+  a.href='data:text/csv;charset=utf-8,'+encodeURIComponent(content);
+  a.download=filename; a.click();
+}
+
+/* ─── SYNC FROM ─── */
+function showSyncModal(el,fromEl){
+  const fromName={headline:'Title',cta:'Button',image:'Image',options:'Options'}[fromEl];
+  document.getElementById('modalCont').innerHTML=`
+    <div class="modal-bg" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-title">Apply settings from ${fromName}?</div>
+        <div class="modal-body">
+          UTM parameter, match type, and all variant names & UTM values will be copied from <b>${fromName}</b>.<br><br>
+          <b>Content fields for this element will be cleared</b> — you'll need to fill them in again for each variant.
+        </div>
+        <div class="modal-actions">
+          <div class="mbtn cancel" onclick="closeModal()">Cancel</div>
+          <div class="mbtn confirm" onclick="applySyncFrom('${el}','${fromEl}')">Apply & clear content</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+function applySyncFrom(el,fromEl){
+  const from=d(fromEl), target=d(el);
+  target.param=from.param; target.match=from.match;
+  // keep existing default content, only reset non-default variants
+  const existingDefault=target.variants.find(v=>v.key==='default');
+  target.variants=from.variants.map(v=>{
+    if(v.key==='default'){
+      // preserve existing default content
+      return existingDefault || {key:'default',name:'Default',utmVal:null,content:{text:'',opts:[]}};
+    }
+    let emptyC={};
+    if(el==='options') emptyC={opts:[{e:'',l:''},{e:'',l:''},{e:'',l:''},{e:'',l:''}]};
+    else if(el==='image') emptyC={emoji:'',bg:'linear-gradient(135deg,#e0dcd5,#c8c4be)'};
+    else emptyC={text:''};
+    return {key:v.key,name:v.name,utmVal:v.utmVal,content:emptyC};
+  });
+  closeModal(); renderPhone(); renderRight();
+  showToast('Synced — default kept, fill in content for other variants');
+}
+
+function confirmResetAV(el){
+  document.getElementById('modalCont').innerHTML=`
+    <div class="modal-bg" onclick="closeModal()">
+      <div class="modal" onclick="event.stopPropagation()">
+        <div class="modal-title">Reset Ad Variations?</div>
+        <div class="modal-body">All variants and their content will be removed. Only the Default row will remain with the original content.</div>
+        <div class="modal-actions">
+          <div class="mbtn cancel" onclick="closeModal()">Cancel</div>
+          <div class="mbtn danger" onclick="resetAV('${el}')">Reset</div>
+        </div>
+      </div>
+    </div>`;
+}
+
+const INITIAL_DATA = {
+  headline:{text:'Get your personalized fitness plan'},
+  cta:{text:'Get my fitness plan'},
+  image:{emoji:'🏋️‍♀️',bg:'linear-gradient(135deg,#e0d8cf,#c8bfb5)'},
+  options:{opts:[{e:'🏃',l:'Lose weight'},{e:'💪',l:'Build muscle'},{e:'🧘',l:'Improve flexibility'},{e:'⚡',l:'Boost energy'}]}
+};
+
+function resetAV(el){
+  const data=d(el);
+  data.variants=[{key:'default',name:'Default',utmVal:null,content:JSON.parse(JSON.stringify(INITIAL_DATA[el]))}];
+  ST.preview='default';
+  delete ST.openRow[el];
+  closeModal(); renderPhone(); renderRight();
+  showToast('Reset to default state');
+}
+
+function closeModal(){ document.getElementById('modalCont').innerHTML=''; ST.openDD=null; }
+
+/* ─── TOAST ─── */
+let _tt=null;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  t.textContent=msg; t.classList.add('show');
+  if(_tt)clearTimeout(_tt);
+  _tt=setTimeout(()=>t.classList.remove('show'),2400);
+}
+
+/* ─── RIGHT PANEL ─── */
+function renderRight(){
+  const p=document.getElementById('rpanel');
+  if(!ST.el){p.innerHTML=`<div class="empty-r"><div style="font-size:20px;opacity:.3;">👆</div><div>Click any element in the phone to inspect</div></div>`;return;}
+  const el=ST.el;
+  const avOn=!!ST.avEnabled[el];
+  const data=d(el);
+  const params=['utm_term','utm_source','utm_campaign','utm_content','utm_medium'];
+  const matches=['is','is not','contains','starts with','ends with'];
+  const elLabel={headline:'Title',cta:'Button',image:'Image',options:'Options'}[el];
+
+  let h=`<div class="frow"><span class="flbl">ID</span><span class="fval" style="font-size:11px;">el_${el}_main</span></div>`;
+  h+=`<div class="frow"><span class="flbl">Visible</span><div class="vis-row"><div class="vo on">Yes</div><div class="vo">Conditional</div><div class="vo">No</div></div></div>`;
+
+  if(el==='headline') h+=`<div class="frow"><span class="flbl">Type</span><div class="tyo-row"><div class="tyo on">Title</div><div class="tyo">Subtitle</div><div class="tyo">Paragraph</div></div></div>`;
+  if(el==='cta') h+=`<div class="shdr">On Press ▾</div><div class="frow"><span class="flbl">Action</span><span class="fval">Navigate <span style="opacity:.4">▾</span></span></div><div class="frow"><span class="flbl">Destination</span><span class="fval" style="font-size:11px;">q-goal <span style="opacity:.4">▾</span></span></div>`;
+  if(el==='image') h+=`<div style="background:#252422;border-radius:6px;border:1px dashed rgba(255,255,255,.12);padding:14px;text-align:center;margin:10px 0;font-size:22px;">🏋️‍♀️<div style="font-size:11px;color:#555;margin-top:5px;">Click to upload image</div></div>`;
+  if(el==='options') h+=`<div class="frow"><span class="flbl">Layout</span><div class="tyo-row"><div class="tyo on">List</div><div class="tyo">Image tiles</div></div></div><div class="frow"><span class="flbl">Multiple</span><div class="vis-row"><div class="vo on">No</div><div class="vo">Yes</div></div></div>`;
+
+  /* ── AD VARIATIONS ── */
+  h+=`<div style="margin-top:4px;">
+    <div class="av-toggle-row">
+      <span class="av-toggle-lbl">Ad variations <span class="av-badge">NEW</span></span>
+      <div class="tgl ${avOn?'on2':'off'}" onclick="toggleAV('${el}')"><div class="tgl-k"></div></div>
+    </div>`;
+
+  if(!avOn){
+    h+=`<div style="font-size:11px;color:#555;line-height:1.5;padding:8px 0;">Enable to show different content per ad creative — matched via any UTM parameter in the funnel URL.</div>`;
+  } else {
+    // param & match — stacked
+    const ddP='ddP-'+el, ddM='ddM-'+el;
+    const isCustomParam = !['utm_term','utm_source','utm_campaign','utm_content','utm_medium'].includes(data.param);
+    const paramDisplay = isCustomParam ? 'Custom…' : data.param;
+    h+=`<div class="av-body">
+      <div class="av-param-block">
+        <div class="av-param-line">
+          <span class="av-param-lbl">Param</span>
+          <div class="dd-wrap">
+            <div class="dd-btn ${ST.openDD===ddP?'dd-open':''}" onclick="openDD('${ddP}',event)">
+              <span>${paramDisplay}</span><span style="opacity:.4;font-size:10px;">▾</span>
+            </div>
+            ${ST.openDD===ddP?`<div class="dd-menu">${params.map(p=>`<div class="dd-opt ${data.param===p?'dd-sel':''}" onclick="setParam('${el}','${p}')">${p}</div>`).join('')}<div class="dd-opt ${isCustomParam?'dd-sel':''}" onclick="setParam('${el}','__custom__')">Custom…</div></div>`:''}
+          </div>
+        </div>
+        ${isCustomParam||data.param==='__custom__'?`<div class="av-param-line"><span class="av-param-lbl"></span><input class="av-custom-input" value="${isCustomParam?data.param:''}" placeholder="e.g. utm_adgroup" oninput="setParam('${el}',this.value||'__custom__')"></div>`:''}
+        <div class="av-param-line">
+          <span class="av-param-lbl">Match</span>
+          <div class="dd-wrap">
+            <div class="dd-btn ${ST.openDD===ddM?'dd-open':''}" onclick="openDD('${ddM}',event)">
+              <span>${data.match}</span><span style="opacity:.4;font-size:10px;">▾</span>
+            </div>
+            ${ST.openDD===ddM?`<div class="dd-menu">${matches.map(m=>`<div class="dd-opt ${data.match===m?'dd-sel':''}" onclick="setMatch('${el}','${m}')">${m}</div>`).join('')}</div>`:''}
+          </div>
+        </div>
+      </div>`;
+
+    // variant rows
+    data.variants.forEach((v,i)=>{
+      const c=getColor(i);
+      const isOpen=ST.openRow[el]===v.key;
+      const isPrev=ST.preview===v.key;
+      const borderStyle=isPrev?`border-color:${c.hex};`:'';
+
+      h+=`<div class="av-row" style="${borderStyle}">
+        <div class="av-row-hdr" onclick="toggleRow('${el}','${v.key}')">
+          <div class="av-row-left">
+            <div class="av-dot" style="background:${c.hex};"></div>
+            <input class="av-row-name-inp" value="${v.name}" onclick="event.stopPropagation()" oninput="renameVariant('${el}','${v.key}',this.value)" style="color:${isPrev?c.hex:'#e8e5de'};">
+          </div>
+          <div class="av-row-right">
+            <span class="av-utmval">${v.utmVal||'(default)'}</span>
+            <span class="av-chev ${isOpen?'open':''}">▾</span>
+            ${v.key!=='default'?`<span class="av-del" onclick="event.stopPropagation();confirmDeleteVariant('${el}','${v.key}')" title="Delete variant">✕</span>`:''}
+          </div>
+        </div>`;
+
+      if(isOpen){
+        h+=`<div class="av-row-body">`;
+        if(v.key!=='default'){
+          h+=`<div class="av-input-lbl">UTM value</div>
+            <input class="av-ti" value="${v.utmVal||''}" placeholder="e.g. wall_pilates" style="font-family:monospace;" oninput="updateUtmVal('${el}','${v.key}',this.value)">`;
+        }
+        if(el==='headline'||el==='cta'){
+          const txt=v.content.text||'';
+          h+=`<div class="av-input-lbl">${el==='headline'?'Headline text':'Button label'}</div>
+            <textarea class="av-ti ta" rows="${el==='headline'?2:1}" oninput="updateText('${el}','${v.key}',this.value)">${txt}</textarea>`;
+        }
+        if(el==='image'){
+          h+=`<div class="av-input-lbl">Image</div>
+            <div style="background:#1a1917;border:1px dashed rgba(255,255,255,.12);border-radius:6px;padding:12px;text-align:center;cursor:pointer;">
+              <div style="font-size:28px;">${v.content.emoji||'🖼'}</div>
+              <div style="font-size:11px;color:#555;margin-top:4px;">Click to upload image</div>
+            </div>`;
+        }
+        if(el==='options'){
+          h+=`<div class="av-input-lbl">Options</div>`;
+          (v.content.opts||[]).forEach((o,idx)=>{
+            h+=`<div class="av-opts-row">
+              <input class="av-opts-emoji" value="${o.e}" placeholder="😀" oninput="updateOptField('${el}','${v.key}',${idx},'e',this.value)">
+              <input class="av-opts-label" value="${o.l}" placeholder="Option label" oninput="updateOptField('${el}','${v.key}',${idx},'l',this.value)">
+            </div>`;
+          });
+        }
+        h+=`<div style="margin-top:8px;">
+          <span class="av-prev-btn" style="background:${c.light};color:${c.hex};border-color:${c.hex}55;" onclick="previewVariant('${v.key}')">
+            ${isPrev?'✓ Previewing':'▶ Preview variant'}
+          </span>
+        </div>`;
+        h+=`</div>`;
+      }
+      h+=`</div>`;
+    });
+
+    h+=`<div class="av-add-btn" onclick="addVariant('${el}')">+ Add variant</div>`;
+    h+=`<div class="av-reset-btn" onclick="confirmResetAV('${el}')">↺ Reset to default state</div>`;
+    h+=`<div class="av-divider"></div>`;
+
+    // CSV
+    h+=`<div class="av-actions">
+      <div class="av-act-btn" onclick="showCsvImport('${el}')">⬆ Import CSV</div>
+      <div class="av-act-btn" onclick="showCsvExport('${el}')">⬇ Export CSV</div>
+    </div>`;
+
+    // sync dropdown — proper implementation
+    const screenEls = ST.screen==='intro' ? ['headline','cta','image'] : ['options'];
+    const syncOpts = screenEls.filter(e=>e!==el && ST.avEnabled[e]);
+    const ddS='ddS-'+el;
+    h+=`<div class="av-sync-lbl">Apply UTM settings from another element</div>
+      <div class="dd-wrap">
+        <div class="dd-btn ${ST.openDD===ddS?'dd-open':''}" onclick="openDD('${ddS}',event)">
+          <span style="color:${syncOpts.length?'#c8c5bc':'#444'};">${syncOpts.length?'Select element…':'No other elements with Ad Variations enabled'}</span>
+          <span style="opacity:.4;font-size:10px;">▾</span>
+        </div>
+        ${ST.openDD===ddS && syncOpts.length?`<div class="dd-menu">${syncOpts.map(e=>`<div class="dd-opt" onclick="showSyncModal('${el}','${e}')">${{headline:'Title (headline)',cta:'Button (CTA)',image:'Image',options:'Options'}[e]}</div>`).join('')}</div>`:''}
+      </div>`;
+
+    h+=`<div class="av-hint">UTM values persist for the full session — variants configured here also apply on paywall and other screens using the same parameter.</div>`;
+    h+=`</div>`; // av-body
+  }
+  h+=`</div>`;
+  p.innerHTML=h;
+}
+
+// close dropdowns on outside click
+document.addEventListener('click',()=>{if(ST.openDD){ST.openDD=null;renderRight();}});
+
+renderPhone();
+</script>
+</body>
+</html>
